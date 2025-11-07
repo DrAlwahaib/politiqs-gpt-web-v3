@@ -3,7 +3,7 @@ nohup: ignoring input
 > politiqs-gpt-web-v3@1.0.0 start /home/ubuntu/politiqs-gpt-web-v3
 > NODE_ENV=production node dist/server/server/index.js
 
-[dotenv@17.2.3] injecting env (7) from .env -- tip: 🗂️ backup and recover secrets: https://dotenvx.com/ops
+[dotenv@17.2.3] injecting env (7) from .env -- tip: 🔐 prevent committing .env to code: https://dotenvx.com/precommit
 [dotenv@17.2.3] injecting env (0) from .env -- tip: ⚙️  override existing env vars with { override: true }
 
 ╔═══════════════════════════════════════════════════════════╗

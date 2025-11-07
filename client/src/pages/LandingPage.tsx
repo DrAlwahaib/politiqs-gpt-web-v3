@@ -1,154 +1,170 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
-import { APP_TITLE } from '../const';
 
 export default function LandingPage() {
   const { isAuthenticated } = useAuth();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
-      {/* Header */}
-      <header className="bg-white shadow-sm">
-        <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-          <h1 className="text-2xl font-bold text-indigo-600">{APP_TITLE}</h1>
-          <div className="space-x-4 space-x-reverse">
-            {isAuthenticated ? (
-              <Link
-                to="/dashboard"
-                className="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition"
-              >
-                لوحة التحكم
-              </Link>
-            ) : (
-              <>
-                <Link
-                  to="/login"
-                  className="text-indigo-600 hover:text-indigo-800 transition"
-                >
-                  تسجيل الدخول
-                </Link>
-                <Link
-                  to="/register"
-                  className="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition"
-                >
-                  إنشاء حساب
-                </Link>
-              </>
-            )}
+    <div className="min-h-screen bg-[#0a0a0a] text-white">
+      {/* Header with Logo */}
+      <header className="pt-12 pb-6">
+        <div className="container mx-auto px-4 text-center">
+          {/* Logo */}
+          <div className="inline-block mb-6">
+            <div className="relative">
+              <img 
+                src="/logo.jpg" 
+                alt="PolitIQs Logo" 
+                className="h-24 w-auto mx-auto rounded-lg border-2 border-purple-600 shadow-lg shadow-purple-500/50"
+              />
+            </div>
           </div>
+
+          {/* Main Title */}
+          <h1 className="text-6xl md:text-7xl font-bold mb-4">
+            <span className="text-[#F4C430]">Polit</span>
+            <span className="text-white">IQs</span>
+            <span className="text-[#F4C430]">-GPT</span>
+          </h1>
+
+          {/* Subtitle */}
+          <p className="text-xl md:text-2xl text-gray-300 mb-8">
+            منصة ذكية للبيانات والتحليل السياسي باستخدام الذكاء الاصطناعي
+          </p>
+
+          {/* Auth Buttons (if not authenticated) */}
+          {!isAuthenticated && (
+            <div className="flex gap-4 justify-center mb-12">
+              <Link
+                to="/login"
+                className="px-8 py-3 bg-purple-700 hover:bg-purple-600 rounded-lg font-semibold transition"
+              >
+                تسجيل الدخول
+              </Link>
+              <Link
+                to="/register"
+                className="px-8 py-3 bg-[#F4C430] text-black hover:bg-[#e6b82a] rounded-lg font-semibold transition"
+              >
+                إنشاء حساب
+              </Link>
+            </div>
+          )}
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="container mx-auto px-4 py-20 text-center">
-        <h2 className="text-5xl font-bold text-gray-900 mb-6">
-          منصة التحليل السياسي المتقدمة
-        </h2>
-        <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-          احصل على تحليلات سياسية شاملة ومحايدة مدعومة بالذكاء الاصطناعي. نجمع
-          المصادر من 7 لغات ونقدم تحليلاً معمقاً للأحداث السياسية.
-        </p>
-        <div className="space-x-4 space-x-reverse">
-          <Link
-            to="/register"
-            className="inline-block bg-indigo-600 text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-indigo-700 transition"
-          >
-            ابدأ الآن مجاناً
-          </Link>
-          <Link
-            to="/subscription"
-            className="inline-block bg-white text-indigo-600 px-8 py-3 rounded-lg text-lg font-semibold border-2 border-indigo-600 hover:bg-indigo-50 transition"
-          >
-            خطط الاشتراك
-          </Link>
-        </div>
-      </section>
+      {/* Main Navigation Tabs */}
+      <section className="container mx-auto px-4 mb-12">
+        <div className="max-w-4xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-4">
+            {/* Tab 1: Political Data */}
+            <Link
+              to="/indicators"
+              className="group relative overflow-hidden rounded-2xl border-2 border-[#F4C430] bg-[#F4C430] hover:bg-[#e6b82a] transition-all duration-300 p-8 text-center"
+            >
+              <div className="text-5xl mb-4">📊</div>
+              <h3 className="text-2xl font-bold text-black mb-2">
+                البيانات السياسية
+              </h3>
+              <p className="text-black/80">
+                الوصول إلى قاعدة بيانات شاملة للمؤشرات السياسية
+              </p>
+            </Link>
 
-      {/* Features Section */}
-      <section className="container mx-auto px-4 py-16">
-        <h3 className="text-3xl font-bold text-center text-gray-900 mb-12">
-          المميزات الرئيسية
-        </h3>
-        <div className="grid md:grid-cols-3 gap-8">
-          <div className="bg-white p-8 rounded-lg shadow-md">
-            <div className="text-4xl mb-4">📊</div>
-            <h4 className="text-xl font-bold mb-3">التحليل السياسي الشامل</h4>
-            <p className="text-gray-600">
-              تحليل معمق للأحداث السياسية مع جمع 120-150 مصدر من 7 لغات مختلفة
-            </p>
-          </div>
-          <div className="bg-white p-8 rounded-lg shadow-md">
-            <div className="text-4xl mb-4">🎯</div>
-            <h4 className="text-xl font-bold mb-3">المؤشرات والإحصائيات</h4>
-            <p className="text-gray-600">
-              تتبع المؤشرات السياسية والاقتصادية مع تحليلات بصرية متقدمة
-            </p>
-          </div>
-          <div className="bg-white p-8 rounded-lg shadow-md">
-            <div className="text-4xl mb-4">📰</div>
-            <h4 className="text-xl font-bold mb-3">تحليل الأحداث</h4>
-            <p className="text-gray-600">
-              استخراج الكيانات والسلوكيات والعوامل المؤثرة في الأحداث السياسية
-            </p>
+            {/* Tab 2: Political Analysis */}
+            <Link
+              to="/political-analysis"
+              className="group relative overflow-hidden rounded-2xl border-2 border-purple-600 bg-[#4A148C] hover:bg-[#6A1B9A] transition-all duration-300 p-8 text-center"
+            >
+              <div className="text-5xl mb-4">🧠</div>
+              <h3 className="text-2xl font-bold text-white mb-2">
+                التحليل السياسي
+              </h3>
+              <p className="text-white/80">
+                تحليل متقدم للأحداث السياسية بالذكاء الاصطناعي
+              </p>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* How It Works */}
-      <section className="bg-white py-16">
-        <div className="container mx-auto px-4">
-          <h3 className="text-3xl font-bold text-center text-gray-900 mb-12">
-            كيف يعمل النظام؟
-          </h3>
-          <div className="grid md:grid-cols-4 gap-6">
-            <div className="text-center">
-              <div className="bg-indigo-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-indigo-600">1</span>
+      {/* Feature Cards */}
+      <section className="container mx-auto px-4 pb-16">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
+          {/* Card 1: Event Analysis */}
+          <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-all duration-300">
+            <div className="flex items-start gap-4 mb-6">
+              <div className="text-5xl">🧠</div>
+              <div>
+                <h3 className="text-2xl font-bold text-pink-400 mb-2">
+                  تحليل الحدث
+                </h3>
+                <p className="text-gray-300">
+                  تحليل متقدم للأحداث (نص مباشر أو كلمات مفتاحية)
+                </p>
               </div>
-              <h4 className="font-bold mb-2">أدخل النص أو الموضوع</h4>
-              <p className="text-gray-600 text-sm">
-                اكتب النص أو الموضوع الذي تريد تحليله
-              </p>
             </div>
-            <div className="text-center">
-              <div className="bg-indigo-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-indigo-600">2</span>
+            <ul className="space-y-3">
+              <li className="flex items-center gap-3 text-gray-200">
+                <span className="text-green-400">✓</span>
+                تحليل شامل للأحداث
+              </li>
+              <li className="flex items-center gap-3 text-gray-200">
+                <span className="text-green-400">✓</span>
+                استخراج الكيانات والسلوكيات
+              </li>
+              <li className="flex items-center gap-3 text-gray-200">
+                <span className="text-green-400">✓</span>
+                تحديد العوامل الأولية
+              </li>
+            </ul>
+            <Link
+              to="/event-analysis"
+              className="mt-6 inline-block w-full text-center px-6 py-3 bg-pink-600 hover:bg-pink-500 rounded-lg font-semibold transition"
+            >
+              ابدأ التحليل
+            </Link>
+          </div>
+
+          {/* Card 2: Events Repository */}
+          <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-all duration-300">
+            <div className="flex items-start gap-4 mb-6">
+              <div className="text-5xl">📅</div>
+              <div>
+                <h3 className="text-2xl font-bold text-blue-400 mb-2">
+                  مستودع الأحداث
+                </h3>
+                <p className="text-gray-300">
+                  عرض وإدارة جميع الأحداث المحللة
+                </p>
               </div>
-              <h4 className="font-bold mb-2">جمع المصادر</h4>
-              <p className="text-gray-600 text-sm">
-                نجمع 120-150 مصدر من 7 لغات مختلفة
-              </p>
             </div>
-            <div className="text-center">
-              <div className="bg-indigo-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-indigo-600">3</span>
-              </div>
-              <h4 className="font-bold mb-2">التحليل بالذكاء الاصطناعي</h4>
-              <p className="text-gray-600 text-sm">
-                نستخدم GPT-4 لتحليل شامل ومحايد
-              </p>
-            </div>
-            <div className="text-center">
-              <div className="bg-indigo-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-indigo-600">4</span>
-              </div>
-              <h4 className="font-bold mb-2">احصل على التقرير</h4>
-              <p className="text-gray-600 text-sm">
-                تقرير شامل مع 10 أقسام تحليلية
-              </p>
-            </div>
+            <ul className="space-y-3">
+              <li className="flex items-center gap-3 text-gray-200">
+                <span className="text-green-400">✓</span>
+                عرض جميع الأحداث في جدول منظم
+              </li>
+              <li className="flex items-center gap-3 text-gray-200">
+                <span className="text-green-400">✓</span>
+                تصدير وحذف الأحداث
+              </li>
+              <li className="flex items-center gap-3 text-gray-200">
+                <span className="text-green-400">✓</span>
+                عرض تفاصيل كل حدث
+              </li>
+            </ul>
+            <Link
+              to="/events-repository"
+              className="mt-6 inline-block w-full text-center px-6 py-3 bg-blue-600 hover:bg-blue-500 rounded-lg font-semibold transition"
+            >
+              عرض المستودع
+            </Link>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-gray-900 text-white py-8">
-        <div className="container mx-auto px-4 text-center">
-          <p className="mb-2">&copy; 2024 {APP_TITLE}. جميع الحقوق محفوظة.</p>
-          <p className="text-gray-400 text-sm">
-            منصة تحليل سياسي متقدمة مدعومة بالذكاء الاصطناعي
-          </p>
-        </div>
+      <footer className="py-6 text-center text-gray-500 text-sm">
+        <p>Made with Manus</p>
       </footer>
     </div>
   );
