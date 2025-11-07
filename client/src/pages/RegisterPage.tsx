@@ -110,10 +110,10 @@ export default function RegisterPage() {
 
           <button
             type="submit"
-            disabled={registerMutation.isLoading}
+            disabled={registerMutation.isPending}
             className="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {registerMutation.isLoading ? 'جاري إنشاء الحساب...' : 'إنشاء حساب'}
+            {registerMutation.isPending ? 'جاري إنشاء الحساب...' : 'إنشاء حساب'}
           </button>
         </form>
 

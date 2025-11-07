@@ -154,7 +154,7 @@ export default function PoliticalAnalysisPage() {
 
             <button
               type="submit"
-              disabled={isAnalyzing}
+              disabled={isAnalyzing || createMutation.isPending || analyzeMutation.isPending}
               className="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isAnalyzing ? 'جاري التحليل...' : 'بدء التحليل'}

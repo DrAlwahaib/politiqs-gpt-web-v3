@@ -84,10 +84,10 @@ export default function AdminApiKeysPage() {
 
             <button
               type="submit"
-              disabled={upsertMutation.isLoading}
+              disabled={upsertMutation.isPending}
               className="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition disabled:opacity-50"
             >
-              {upsertMutation.isLoading ? 'جاري الحفظ...' : 'حفظ'}
+              {upsertMutation.isPending ? 'جاري الحفظ...' : 'حفظ'}
             </button>
           </form>
         </div>

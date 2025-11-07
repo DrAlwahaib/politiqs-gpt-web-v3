@@ -114,10 +114,10 @@ export default function EventAnalysisPage() {
 
             <button
               type="submit"
-              disabled={analyzeMutation.isLoading}
+              disabled={analyzeMutation.isPending}
               className="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition disabled:opacity-50"
             >
-              {analyzeMutation.isLoading ? 'جاري التحليل...' : 'تحليل الحدث'}
+              {analyzeMutation.isPending ? 'جاري التحليل...' : 'تحليل الحدث'}
             </button>
           </form>
         </div>

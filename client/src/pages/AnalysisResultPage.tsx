@@ -64,7 +64,7 @@ export default function AnalysisResultPage() {
               <div>
                 <h3 className="font-bold text-gray-800 mb-2">الفاعلون</h3>
                 <ul className="list-disc list-inside text-gray-700 space-y-1">
-                  {analysis.dataAndFacts.actors?.map((actor: string, i: number) => (
+                  {(analysis.dataAndFacts as any).actors?.map((actor: string, i: number) => (
                     <li key={i}>{actor}</li>
                   ))}
                 </ul>
@@ -72,7 +72,7 @@ export default function AnalysisResultPage() {
               <div>
                 <h3 className="font-bold text-gray-800 mb-2">الكيانات</h3>
                 <ul className="list-disc list-inside text-gray-700 space-y-1">
-                  {analysis.dataAndFacts.entities?.map((entity: string, i: number) => (
+                  {(analysis.dataAndFacts as any).entities?.map((entity: string, i: number) => (
                     <li key={i}>{entity}</li>
                   ))}
                 </ul>
@@ -80,7 +80,7 @@ export default function AnalysisResultPage() {
               <div>
                 <h3 className="font-bold text-gray-800 mb-2">الوسائل</h3>
                 <ul className="list-disc list-inside text-gray-700 space-y-1">
-                  {analysis.dataAndFacts.means?.map((mean: string, i: number) => (
+                  {(analysis.dataAndFacts as any).means?.map((mean: string, i: number) => (
                     <li key={i}>{mean}</li>
                   ))}
                 </ul>
@@ -94,7 +94,7 @@ export default function AnalysisResultPage() {
           <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">الخلفيات</h2>
             <div className="space-y-4">
-              {Object.entries(analysis.backgrounds).map(([key, value]) => (
+              {Object.entries(analysis.backgrounds as any).map(([key, value]) => (
                 <div key={key}>
                   <h3 className="font-bold text-gray-800 mb-2">
                     {key === 'political' && 'السياق السياسي'}
@@ -120,7 +120,7 @@ export default function AnalysisResultPage() {
               <div>
                 <h3 className="font-bold text-gray-800 mb-2">الدوافع</h3>
                 <ul className="list-disc list-inside text-gray-700 space-y-1">
-                  {analysis.analysis.motives?.map((motive: string, i: number) => (
+                  {(analysis.analysis as any).motives?.map((motive: string, i: number) => (
                     <li key={i}>{motive}</li>
                   ))}
                 </ul>
@@ -128,7 +128,7 @@ export default function AnalysisResultPage() {
               <div>
                 <h3 className="font-bold text-gray-800 mb-2">المصالح</h3>
                 <ul className="list-disc list-inside text-gray-700 space-y-1">
-                  {analysis.analysis.interests?.map((interest: string, i: number) => (
+                  {(analysis.analysis as any).interests?.map((interest: string, i: number) => (
                     <li key={i}>{interest}</li>
                   ))}
                 </ul>
@@ -139,7 +139,7 @@ export default function AnalysisResultPage() {
                   <div>
                     <h4 className="font-semibold text-gray-700 mb-1">خارجية</h4>
                     <ul className="list-disc list-inside text-gray-700 space-y-1">
-                      {analysis.analysis.incentives?.external?.map(
+                      {(analysis.analysis as any).incentives?.external?.map(
                         (inc: string, i: number) => (
                           <li key={i}>{inc}</li>
                         )
@@ -149,7 +149,7 @@ export default function AnalysisResultPage() {
                   <div>
                     <h4 className="font-semibold text-gray-700 mb-1">داخلية</h4>
                     <ul className="list-disc list-inside text-gray-700 space-y-1">
-                      {analysis.analysis.incentives?.internal?.map(
+                      {(analysis.analysis as any).incentives?.internal?.map(
                         (inc: string, i: number) => (
                           <li key={i}>{inc}</li>
                         )
@@ -163,13 +163,13 @@ export default function AnalysisResultPage() {
         )}
 
         {/* Patterns */}
-        {analysis.patterns && analysis.patterns.length > 0 && (
+        {analysis.patterns && (analysis.patterns as any).length > 0 && (
           <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               الأنماط السلوكية
             </h2>
             <div className="space-y-3">
-              {analysis.patterns.map((pattern: any, i: number) => (
+              {(analysis.patterns as any).map((pattern: any, i: number) => (
                 <div key={i} className="border-r-4 border-indigo-500 pr-4">
                   <h3 className="font-bold text-gray-800">{pattern.actor}</h3>
                   <p className="text-gray-700 mt-1">{pattern.pattern}</p>
@@ -183,13 +183,13 @@ export default function AnalysisResultPage() {
         )}
 
         {/* Power Assessment */}
-        {analysis.powerAssessment && analysis.powerAssessment.length > 0 && (
+        {analysis.powerAssessment && (analysis.powerAssessment as any).length > 0 && (
           <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               تقييم القوة
             </h2>
             <div className="space-y-3">
-              {analysis.powerAssessment.map((assessment: any, i: number) => (
+              {(analysis.powerAssessment as any).map((assessment: any, i: number) => (
                 <div key={i} className="border-r-4 border-green-500 pr-4">
                   <h3 className="font-bold text-gray-800">{assessment.actor}</h3>
                   <p className="text-sm text-gray-600 mt-1">
@@ -203,13 +203,13 @@ export default function AnalysisResultPage() {
         )}
 
         {/* Timeline */}
-        {analysis.timeline && analysis.timeline.length > 0 && (
+        {analysis.timeline && (analysis.timeline as any).length > 0 && (
           <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               الجدول الزمني
             </h2>
             <div className="space-y-3">
-              {analysis.timeline.map((event: any, i: number) => (
+              {(analysis.timeline as any).map((event: any, i: number) => (
                 <div key={i} className="flex gap-4">
                   <div className="text-sm font-semibold text-gray-600 w-32">
                     {event.date}
@@ -229,13 +229,13 @@ export default function AnalysisResultPage() {
         )}
 
         {/* Scenarios */}
-        {analysis.scenarios && analysis.scenarios.length > 0 && (
+        {analysis.scenarios && (analysis.scenarios as any).length > 0 && (
           <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               السيناريوهات المستقبلية
             </h2>
             <div className="space-y-4">
-              {analysis.scenarios.map((scenario: any, i: number) => (
+              {(analysis.scenarios as any).map((scenario: any, i: number) => (
                 <div key={i} className="border border-gray-200 rounded-lg p-4">
                   <h3 className="font-bold text-gray-800 mb-2">
                     {scenario.title}
@@ -251,13 +251,13 @@ export default function AnalysisResultPage() {
         )}
 
         {/* Recommendations */}
-        {analysis.recommendations && analysis.recommendations.length > 0 && (
+        {analysis.recommendations && (analysis.recommendations as any).length > 0 && (
           <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               التوصيات الاستراتيجية
             </h2>
             <div className="space-y-3">
-              {analysis.recommendations.map((rec: any, i: number) => (
+              {(analysis.recommendations as any).map((rec: any, i: number) => (
                 <div key={i} className="border-r-4 border-purple-500 pr-4">
                   <h3 className="font-bold text-gray-800">{rec.target}</h3>
                   <p className="text-gray-700 mt-1">{rec.recommendation}</p>
@@ -268,13 +268,13 @@ export default function AnalysisResultPage() {
         )}
 
         {/* Sources */}
-        {analysis.sources && analysis.sources.length > 0 && (
+        {analysis.sources && (analysis.sources as any).length > 0 && (
           <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               المصادر والمراجع
             </h2>
             <div className="space-y-2">
-              {analysis.sources.map((source: any, i: number) => (
+              {(analysis.sources as any).map((source: any, i: number) => (
                 <div key={i} className="text-sm">
                   <span className="font-semibold text-gray-700">
                     [{source.number}]
@@ -310,7 +310,7 @@ export default function AnalysisResultPage() {
                   التوزيع حسب اللغة
                 </h3>
                 <div className="space-y-2">
-                  {Object.entries(analysis.sourceStatistics.languages || {}).map(
+                  {Object.entries((analysis.sourceStatistics as any).languages || {}).map(
                     ([lang, count]) => (
                       <div key={lang} className="flex justify-between">
                         <span className="text-gray-700">{lang}</span>
@@ -325,7 +325,7 @@ export default function AnalysisResultPage() {
                   التوزيع حسب الدولة
                 </h3>
                 <div className="space-y-2">
-                  {Object.entries(analysis.sourceStatistics.countries || {}).map(
+                  {Object.entries((analysis.sourceStatistics as any).countries || {}).map(
                     ([country, count]) => (
                       <div key={country} className="flex justify-between">
                         <span className="text-gray-700">{country}</span>
@@ -342,7 +342,7 @@ export default function AnalysisResultPage() {
               <p className="text-gray-700">
                 إجمالي المصادر:{' '}
                 <span className="font-bold text-gray-900">
-                  {analysis.sourceStatistics.totalSources}
+                  {(analysis.sourceStatistics as any).totalSources}
                 </span>
               </p>
             </div>
