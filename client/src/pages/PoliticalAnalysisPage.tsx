@@ -15,7 +15,7 @@ export default function PoliticalAnalysisPage() {
   const createMutation = trpc.politicalAnalysis.create.useMutation();
   const analyzeMutation = trpc.politicalAnalysis.analyze.useMutation();
 
-  const { data: analyses, refetch } = trpc.politicalAnalysis.getAll.useQuery();
+  const { data: analyses } = trpc.politicalAnalysis.getAll.useQuery();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

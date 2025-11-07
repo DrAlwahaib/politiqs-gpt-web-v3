@@ -173,7 +173,7 @@ ${combinedText}
       );
 
       // Create analysis record
-      const insertResult = await db
+      await db
         .insert(analyses)
         .values({
           eventId: input.eventId,

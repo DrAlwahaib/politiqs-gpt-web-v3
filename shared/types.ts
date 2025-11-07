@@ -49,6 +49,70 @@ export interface ApiKey {
   updatedAt: Date;
 }
 
+export interface DataAndFacts {
+  actors?: string[];
+  events?: string[];
+  locations?: string[];
+  dates?: string[];
+  [key: string]: any;
+}
+
+export interface Background {
+  title?: string;
+  content?: string;
+  [key: string]: any;
+}
+
+export interface Analysis {
+  mainPoints?: string[];
+  insights?: string[];
+  [key: string]: any;
+}
+
+export interface Pattern {
+  type?: string;
+  description?: string;
+  [key: string]: any;
+}
+
+export interface PowerAssessment {
+  actors?: Array<{ name: string; power: number; influence: string }>;
+  [key: string]: any;
+}
+
+export interface TimelineEvent {
+  date?: string;
+  event?: string;
+  [key: string]: any;
+}
+
+export interface Scenario {
+  title?: string;
+  probability?: number;
+  description?: string;
+  [key: string]: any;
+}
+
+export interface Recommendation {
+  title?: string;
+  description?: string;
+  priority?: string;
+  [key: string]: any;
+}
+
+export interface Source {
+  title?: string;
+  url?: string;
+  date?: string;
+  [key: string]: any;
+}
+
+export interface SourceStatistics {
+  total?: number;
+  byType?: Record<string, number>;
+  [key: string]: any;
+}
+
 export interface PoliticalAnalysis {
   id: number;
   userId?: number | null;
@@ -57,16 +121,16 @@ export interface PoliticalAnalysis {
   inputType: 'text' | 'url' | 'pdf' | 'word';
   inputSource?: string | null;
   executiveSummary?: string | null;
-  dataAndFacts?: any;
-  backgrounds?: any;
-  analysis?: any;
-  patterns?: any;
-  powerAssessment?: any;
-  timeline?: any;
-  scenarios?: any;
-  recommendations?: any;
-  sources?: any;
-  sourceStatistics?: any;
+  dataAndFacts?: DataAndFacts | null;
+  backgrounds?: Background[] | null;
+  analysis?: Analysis | null;
+  patterns?: Pattern[] | null;
+  powerAssessment?: PowerAssessment | null;
+  timeline?: TimelineEvent[] | null;
+  scenarios?: Scenario[] | null;
+  recommendations?: Recommendation[] | null;
+  sources?: Source[] | null;
+  sourceStatistics?: SourceStatistics | null;
   createdAt: Date;
   updatedAt: Date;
 }

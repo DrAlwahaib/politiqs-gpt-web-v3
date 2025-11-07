@@ -18,6 +18,7 @@ export const trpcClient = trpc.createClient({
           credentials: 'include', // Include cookies for authentication
         });
       },
+      transformer: superjson,
     }),
   ],
 });

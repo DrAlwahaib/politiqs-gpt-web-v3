@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { router, publicProcedure, protectedProcedure } from './_core/trpc.js';
+import { router, publicProcedure } from './_core/trpc.js';
 import { registerUser, loginUser } from './services/authService.js';
 import { setAuthCookie, clearAuthCookie } from './_core/cookies.js';
 import { getUserWithSubscription } from './db.js';

@@ -1,5 +1,4 @@
 import axios from 'axios';
-import { ExternalServiceError } from '../shared/_core/errors.js';
 import { ANALYSIS_CONFIG } from '../shared/const.js';
 
 export interface TimelineEvent {

@@ -2,7 +2,6 @@ import { z } from 'zod';
 import { router, adminProcedure, protectedProcedure } from './_core/trpc.js';
 import { getDb, upsertApiKey, deleteApiKey as dbDeleteApiKey } from './db.js';
 import { 
-  users, 
   apiKeys, 
   politicalAnalyses, 
   entities, 

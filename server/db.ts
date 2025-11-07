@@ -98,7 +98,7 @@ export async function upsertUser(userData: {
     return await getUserById(existingUser.id) as User;
   } else {
     // Create new user
-    const result = await db
+    await db
       .insert(schema.users)
       .values({
         openId: userData.openId,
@@ -205,7 +205,6 @@ export async function getSubscriptionPlan(planId: number) {
 
 export async function getUserWithSubscription(userId: number): Promise<User | null> {
   try {
-    const db = getDb();
     const user = await getUserById(userId);
     if (!user) return null;
 

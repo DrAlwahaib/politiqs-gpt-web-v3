@@ -1,6 +1,7 @@
 import { useParams } from 'react-router-dom';
 import Layout from '../components/Layout';
 import { trpc } from '../lib/trpc';
+import type { PoliticalAnalysis } from '../../../shared/types';
 
 export default function AnalysisResultPage() {
   const { id } = useParams<{ id: string }>();
@@ -29,13 +30,16 @@ export default function AnalysisResultPage() {
     );
   }
 
+  // Type assertion after null check
+  const typedAnalysis = analysis as PoliticalAnalysis;
+
   return (
     <Layout>
       <div className="space-y-6">
         {/* Header */}
         <div className="bg-white rounded-lg shadow-sm p-6">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">
-            {analysis.title}
+            {typedAnalysis.title}
           </h1>
           <p className="text-gray-600">
             تم الإنشاء: {new Date(analysis.createdAt).toLocaleDateString('ar-EG')}
@@ -43,19 +47,19 @@ export default function AnalysisResultPage() {
         </div>
 
         {/* Executive Summary */}
-        {analysis.executiveSummary && (
+        {typedAnalysis.executiveSummary && (
           <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               الملخص التنفيذي
             </h2>
             <p className="text-gray-700 leading-relaxed whitespace-pre-wrap">
-              {analysis.executiveSummary}
+              {typedAnalysis.executiveSummary}
             </p>
           </div>
         )}
 
         {/* Data and Facts */}
-        {analysis.dataAndFacts && (
+        {typedAnalysis.dataAndFacts && (
           <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               البيانات والحقائق
@@ -64,7 +68,7 @@ export default function AnalysisResultPage() {
               <div>
                 <h3 className="font-bold text-gray-800 mb-2">الفاعلون</h3>
                 <ul className="list-disc list-inside text-gray-700 space-y-1">
-                  {(analysis.dataAndFacts as any).actors?.map((actor: string, i: number) => (
+                  {typedAnalysis.dataAndFacts?.actors?.map((actor: string, i: number) => (
                     <li key={i}>{actor}</li>
                   ))}
                 </ul>
@@ -72,16 +76,16 @@ export default function AnalysisResultPage() {
               <div>
                 <h3 className="font-bold text-gray-800 mb-2">الكيانات</h3>
                 <ul className="list-disc list-inside text-gray-700 space-y-1">
-                  {(analysis.dataAndFacts as any).entities?.map((entity: string, i: number) => (
-                    <li key={i}>{entity}</li>
+                    {typedAnalysis.dataAndFacts?.locations?.map((loc: string, i: number) => (
+                    <li key={i}>{loc}</li>
                   ))}
                 </ul>
               </div>
               <div>
                 <h3 className="font-bold text-gray-800 mb-2">الوسائل</h3>
                 <ul className="list-disc list-inside text-gray-700 space-y-1">
-                  {(analysis.dataAndFacts as any).means?.map((mean: string, i: number) => (
-                    <li key={i}>{mean}</li>
+                  {typedAnalysis.dataAndFacts?.events?.map((event: string, i: number) => (
+                    <li key={i}>{event}</li>
                   ))}
                 </ul>
               </div>
@@ -90,7 +94,7 @@ export default function AnalysisResultPage() {
         )}
 
         {/* Backgrounds */}
-        {analysis.backgrounds && (
+        {typedAnalysis.backgrounds && (
           <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">الخلفيات</h2>
             <div className="space-y-4">
@@ -111,7 +115,7 @@ export default function AnalysisResultPage() {
         )}
 
         {/* Analysis */}
-        {analysis.analysis && (
+        {typedAnalysis.analysis && (
           <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               التحليل العميق
@@ -120,8 +124,8 @@ export default function AnalysisResultPage() {
               <div>
                 <h3 className="font-bold text-gray-800 mb-2">الدوافع</h3>
                 <ul className="list-disc list-inside text-gray-700 space-y-1">
-                  {(analysis.analysis as any).motives?.map((motive: string, i: number) => (
-                    <li key={i}>{motive}</li>
+                  {typedAnalysis.dataAndFacts?.dates?.map((date: string, i: number) => (
+                    <li key={i}>{date}</li>
                   ))}
                 </ul>
               </div>
@@ -163,7 +167,7 @@ export default function AnalysisResultPage() {
         )}
 
         {/* Patterns */}
-        {analysis.patterns && (analysis.patterns as any).length > 0 && (
+        {typedAnalysis.patterns && (analysis.patterns as any).length > 0 && (
           <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               الأنماط السلوكية
@@ -183,7 +187,7 @@ export default function AnalysisResultPage() {
         )}
 
         {/* Power Assessment */}
-        {analysis.powerAssessment && (analysis.powerAssessment as any).length > 0 && (
+        {typedAnalysis.powerAssessment && (analysis.powerAssessment as any).length > 0 && (
           <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               تقييم القوة
@@ -203,7 +207,7 @@ export default function AnalysisResultPage() {
         )}
 
         {/* Timeline */}
-        {analysis.timeline && (analysis.timeline as any).length > 0 && (
+        {typedAnalysis.timeline && (analysis.timeline as any).length > 0 && (
           <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               الجدول الزمني
@@ -229,7 +233,7 @@ export default function AnalysisResultPage() {
         )}
 
         {/* Scenarios */}
-        {analysis.scenarios && (analysis.scenarios as any).length > 0 && (
+        {typedAnalysis.scenarios && (analysis.scenarios as any).length > 0 && (
           <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               السيناريوهات المستقبلية
@@ -251,7 +255,7 @@ export default function AnalysisResultPage() {
         )}
 
         {/* Recommendations */}
-        {analysis.recommendations && (analysis.recommendations as any).length > 0 && (
+        {typedAnalysis.recommendations && (analysis.recommendations as any).length > 0 && (
           <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               التوصيات الاستراتيجية
@@ -268,7 +272,7 @@ export default function AnalysisResultPage() {
         )}
 
         {/* Sources */}
-        {analysis.sources && (analysis.sources as any).length > 0 && (
+        {typedAnalysis.sources && (analysis.sources as any).length > 0 && (
           <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               المصادر والمراجع
@@ -299,7 +303,7 @@ export default function AnalysisResultPage() {
         )}
 
         {/* Source Statistics */}
-        {analysis.sourceStatistics && (
+        {typedAnalysis.sourceStatistics && (
           <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               إحصائيات المصادر
