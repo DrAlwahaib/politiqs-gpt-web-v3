@@ -58,16 +58,14 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
-// Serve static files in production
-if (env.NODE_ENV === 'production') {
-  const clientDistPath = path.join(__dirname, '../client');
-  app.use(express.static(clientDistPath));
+// Serve static files (frontend)
+const clientDistPath = path.join(__dirname, '../../client');
+app.use(express.static(clientDistPath));
 
-  // Serve index.html for all other routes (SPA)
-  app.get('*', (_req, res) => {
-    res.sendFile(path.join(clientDistPath, 'index.html'));
-  });
-}
+// Serve index.html for all other routes (SPA)
+app.get('*', (_req, res) => {
+  res.sendFile(path.join(clientDistPath, 'index.html'));
+});
 
 // Error handling middleware
 app.use((err: any, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
