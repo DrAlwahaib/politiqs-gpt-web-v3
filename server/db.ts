@@ -5,9 +5,9 @@ import * as schema from '../drizzle/schema.js';
 import { env } from './_core/env.js';
 import type { User, ApiKey } from '../shared/types.js';
 
-let db: ReturnType<typeof drizzle> | null = null;
+let db: any = null;
 
-export function getDb() {
+export function getDb(): ReturnType<typeof drizzle> {
   if (!db) {
     const connection = mysql.createPool({
       uri: env.DATABASE_URL,
@@ -17,7 +17,7 @@ export function getDb() {
     });
     db = drizzle(connection, { schema, mode: 'default' });
   }
-  return db;
+  return db as ReturnType<typeof drizzle>;
 }
 
 // ============================================================================
@@ -87,19 +87,18 @@ export async function upsertUser(userData: {
 
   if (existingUser) {
     // Update existing user
-    const [updatedUser] = await db
+    await db
       .update(schema.users)
       .set({
         name: userData.name || existingUser.name,
         email: userData.email,
         lastSignedIn: new Date(),
       })
-      .where(eq(schema.users.id, existingUser.id))
-      .returning();
-    return updatedUser;
+      .where(eq(schema.users.id, existingUser.id));
+    return await getUserById(existingUser.id) as User;
   } else {
     // Create new user
-    const [newUser] = await db
+    const result = await db
       .insert(schema.users)
       .values({
         openId: userData.openId,
@@ -110,9 +109,9 @@ export async function upsertUser(userData: {
         role: userData.role || 'user',
         subscriptionPlanId: userData.subscriptionPlanId || 1,
         lastSignedIn: new Date(),
-      })
-      .returning();
-    return newUser;
+      });
+    const newUser = await getUserByEmail(userData.email);
+    return newUser as User;
   }
 }
 
@@ -158,18 +157,18 @@ export async function upsertApiKey(
 
   if (existingKey) {
     // Update existing key
-    const [updatedKey] = await db
+    await db
       .update(schema.apiKeys)
       .set({ keyValue, description, updatedAt: new Date() })
-      .where(eq(schema.apiKeys.keyName, keyName))
-      .returning();
+      .where(eq(schema.apiKeys.keyName, keyName));
+    const [updatedKey] = await db.select().from(schema.apiKeys).where(eq(schema.apiKeys.keyName, keyName)).limit(1);
     return updatedKey;
   } else {
     // Create new key
-    const [newKey] = await db
+    await db
       .insert(schema.apiKeys)
-      .values({ keyName, keyValue, description })
-      .returning();
+      .values({ keyName, keyValue, description });
+    const [newKey] = await db.select().from(schema.apiKeys).where(eq(schema.apiKeys.keyName, keyName)).limit(1);
     return newKey;
   }
 }

@@ -62,12 +62,12 @@ export const subscriptionRouter = router({
     .mutation(async ({ input }) => {
       const db = getDb();
 
-      const [plan] = await db
+      await db
         .insert(subscriptionPlans)
-        .values(input)
-        .returning();
+        .values(input);
 
-      return plan;
+      const plans = await db.select().from(subscriptionPlans).orderBy(subscriptionPlans.id).limit(1);
+      return plans[plans.length - 1];
     }),
 
   // Update existing subscription plan
@@ -96,11 +96,12 @@ export const subscriptionRouter = router({
       const db = getDb();
       const { id, ...updateData } = input;
 
-      const [plan] = await db
+      await db
         .update(subscriptionPlans)
         .set(updateData)
-        .where(eq(subscriptionPlans.id, id))
-        .returning();
+        .where(eq(subscriptionPlans.id, id));
+
+      const [plan] = await db.select().from(subscriptionPlans).where(eq(subscriptionPlans.id, id)).limit(1);
 
       if (!plan) {
         throw new TRPCError({
@@ -163,7 +164,7 @@ export const subscriptionRouter = router({
       expiryDate.setDate(expiryDate.getDate() + plan.durationDays);
 
       // Update user
-      const [updatedUser] = await db
+      await db
         .update(users)
         .set({
           subscriptionPlanId: input.planId,
@@ -171,8 +172,9 @@ export const subscriptionRouter = router({
           planExpiresAt: expiryDate,
           analysesUsedThisMonth: 0, // Reset usage counter
         })
-        .where(eq(users.id, input.userId))
-        .returning();
+        .where(eq(users.id, input.userId));
+
+      const [updatedUser] = await db.select().from(users).where(eq(users.id, input.userId)).limit(1);
 
       if (!updatedUser) {
         throw new TRPCError({

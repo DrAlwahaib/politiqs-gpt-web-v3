@@ -173,12 +173,12 @@ export const adminRouter = router({
       const db = getDb();
       const { id, ...updateData } = input;
       
-      const [updated] = await db
+      await db
         .update(politicalAnalyses)
         .set(updateData)
-        .where(eq(politicalAnalyses.id, id))
-        .returning();
+        .where(eq(politicalAnalyses.id, id));
       
+      const [updated] = await db.select().from(politicalAnalyses).where(eq(politicalAnalyses.id, id)).limit(1);
       return updated;
     }),
 
@@ -195,12 +195,12 @@ export const adminRouter = router({
       const db = getDb();
       const { id, ...updateData } = input;
       
-      const [updated] = await db
+      await db
         .update(entities)
         .set(updateData)
-        .where(eq(entities.id, id))
-        .returning();
+        .where(eq(entities.id, id));
       
+      const [updated] = await db.select().from(entities).where(eq(entities.id, id)).limit(1);
       return updated;
     }),
 
@@ -216,12 +216,12 @@ export const adminRouter = router({
       const db = getDb();
       const { id, ...updateData } = input;
       
-      const [updated] = await db
+      await db
         .update(behaviors)
         .set(updateData)
-        .where(eq(behaviors.id, id))
-        .returning();
+        .where(eq(behaviors.id, id));
       
+      const [updated] = await db.select().from(behaviors).where(eq(behaviors.id, id)).limit(1);
       return updated;
     }),
 
@@ -238,12 +238,12 @@ export const adminRouter = router({
       const db = getDb();
       const { id, ...updateData } = input;
       
-      const [updated] = await db
+      await db
         .update(factors)
         .set(updateData)
-        .where(eq(factors.id, id))
-        .returning();
+        .where(eq(factors.id, id));
       
+      const [updated] = await db.select().from(factors).where(eq(factors.id, id)).limit(1);
       return updated;
     }),
 

@@ -1,4 +1,8 @@
 // Environment variables configuration
+import dotenv from 'dotenv';
+
+// Load .env file
+dotenv.config();
 
 export const env = {
   // Database

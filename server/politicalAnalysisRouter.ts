@@ -90,7 +90,7 @@ export const politicalAnalysisRouter = router({
     .mutation(async ({ input, ctx }) => {
       const db = getDb();
 
-      const [analysis] = await db
+      await db
         .insert(politicalAnalyses)
         .values({
           userId: ctx.user.id,
@@ -98,10 +98,10 @@ export const politicalAnalysisRouter = router({
           inputText: input.inputText,
           inputType: input.inputType,
           inputSource: input.inputSource,
-        })
-        .returning();
+        });
 
-      return analysis;
+      const analyses = await db.select().from(politicalAnalyses).where(eq(politicalAnalyses.userId, ctx.user.id)).orderBy(politicalAnalyses.id).limit(1);
+      return analyses[analyses.length - 1];
     }),
 
   // Get all analyses for current user

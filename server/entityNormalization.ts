@@ -95,7 +95,7 @@ export async function deleteGenericEntities(): Promise<number> {
     .delete(entities)
     .where(eq(entities.isGeneric, 1));
 
-  return result.rowsAffected || 0;
+  return (result as any).rowsAffected || 0;
 }
 
 export async function mergeEntities(sourceEntityId: number, targetEntityId: number): Promise<boolean> {

@@ -185,26 +185,29 @@ ${textToAnalyze}
       );
 
       // Step 3: Create event
-      const [event] = await db
+      await db
         .insert(events)
         .values({
           title: extractedData.eventTitle,
           description: extractedData.eventDescription,
           category: input.category || input.keywords || 'عام',
           isAnalyzed: 1,
-        })
-        .returning();
+        });
+
+      const eventsList = await db.select().from(events).orderBy(events.id).limit(1);
+      const event = eventsList[eventsList.length - 1];
 
       // Step 4: Create analysis record
-      const [analysisRecord] = await db
+      await db
         .insert(analyses)
         .values({
           eventId: event.id,
           analysisType: 'event_analysis',
           summary: extractedData.eventDescription,
           extractedData,
-        })
-        .returning();
+        });
+
+      const [analysisRecord] = await db.select().from(analyses).where(eq(analyses.eventId, event.id)).orderBy(analyses.id).limit(1);
 
       // Step 5: Save entities
       for (const entity of extractedData.entities) {

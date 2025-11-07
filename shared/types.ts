@@ -5,6 +5,8 @@ export interface User {
   openId?: string | null;
   name?: string | null;
   email: string;
+  password?: string | null;
+  loginMethod?: string | null;
   role: 'user' | 'admin';
   subscriptionPlanId: number;
   planStartedAt?: Date | null;

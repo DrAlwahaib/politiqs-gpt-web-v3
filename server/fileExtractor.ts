@@ -1,5 +1,6 @@
 import mammoth from 'mammoth';
-import pdfParse from 'pdf-parse';
+// @ts-ignore - pdf-parse has incorrect type definitions
+const pdfParse = require('pdf-parse');
 import axios from 'axios';
 import { ValidationError } from '../shared/_core/errors.js';
 

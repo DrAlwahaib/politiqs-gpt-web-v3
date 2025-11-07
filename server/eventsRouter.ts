@@ -173,15 +173,16 @@ ${combinedText}
       );
 
       // Create analysis record
-      const [analysisRecord] = await db
+      const insertResult = await db
         .insert(analyses)
         .values({
           eventId: input.eventId,
           analysisType: 'event_deconstruction',
           summary: event.description || event.title,
           extractedData,
-        })
-        .returning();
+        });
+
+      const [analysisRecord] = await db.select().from(analyses).where(eq(analyses.eventId, input.eventId)).orderBy(analyses.id).limit(1);
 
       // Save entities
       for (const entity of extractedData.entities) {
