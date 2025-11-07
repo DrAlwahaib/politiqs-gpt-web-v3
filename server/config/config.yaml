@@ -1,0 +1,91 @@
+# PolitIQs GPT Web v3 Configuration
+
+# Server Configuration
+server:
+  port: 3000
+  host: 0.0.0.0
+  cors:
+    enabled: true
+    origins:
+      - http://localhost:5173
+      - http://localhost:3000
+
+# Database Configuration
+database:
+  connection_limit: 10
+  queue_limit: 0
+  wait_for_connections: true
+
+# API Configuration
+api:
+  brave:
+    timeout: 30000
+    max_results_per_request: 20
+  openai:
+    timeout: 120000
+    default_model: gpt-4
+    default_temperature: 0.7
+    default_max_tokens: 4000
+  gdelt:
+    timeout: 15000
+    max_records: 250
+    timespan: 3m
+
+# Analysis Configuration
+analysis:
+  min_sources: 120
+  max_sources: 150
+  supported_languages:
+    - ar
+    - en
+    - fr
+    - es
+    - de
+    - ru
+    - zh-hans
+  supported_countries:
+    - ar
+    - us
+    - fr
+    - es
+    - de
+    - ru
+    - cn
+
+# Authentication Configuration
+auth:
+  jwt_expiry_days: 30
+  cookie_name: auth_token
+  bcrypt_rounds: 10
+
+# Subscription Plans
+subscription_plans:
+  free:
+    id: 1
+    name: Free
+    price: 0
+    duration_days: 30
+    political_analysis_limit: 3
+  basic:
+    id: 2
+    name: Basic
+    price: 1000
+    duration_days: 30
+    political_analysis_limit: 10
+  pro:
+    id: 3
+    name: Pro
+    price: 5000
+    duration_days: 30
+    political_analysis_limit: 50
+  enterprise:
+    id: 4
+    name: Enterprise
+    price: 20000
+    duration_days: 365
+    political_analysis_limit: -1
+
+# Logging Configuration
+logging:
+  level: info
+  format: json
