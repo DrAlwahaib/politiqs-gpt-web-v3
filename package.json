@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "nodemon",
     "build": "sh build_or_skip.sh",
-    "build:force": "tsc && vite build",
-    "start": "NODE_ENV=production node dist/server/index.js",
+    "build:force": "tsc -p tsconfig.server.json && vite build",
+    "start": "NODE_ENV=production node dist/server/server/index.js",
     "db:generate": "drizzle-kit generate",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",

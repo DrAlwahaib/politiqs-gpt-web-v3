@@ -1,0 +1,23 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "node20",
+    "moduleResolution": "nodenext",
+    "noEmit": false,
+    "outDir": "./dist/server",
+    "rootDir": ".",
+    "allowImportingTsExtensions": false,
+    "isolatedModules": false
+  },
+  "include": [
+    "server/**/*",
+    "shared/**/*",
+    "drizzle/schema.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "client",
+    "drizzle/seed.ts"
+  ]
+}
