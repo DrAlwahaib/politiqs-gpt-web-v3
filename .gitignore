@@ -9,7 +9,6 @@ coverage/
 # Production
 dist/
 build/
-client/
 
 # Environment variables
 .env
