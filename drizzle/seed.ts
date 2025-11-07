@@ -1,6 +1,7 @@
 import { drizzle } from 'drizzle-orm/mysql2';
 import mysql from 'mysql2/promise';
 import * as schema from './schema.js';
+import { eq } from 'drizzle-orm';
 import bcrypt from 'bcrypt';
 
 async function seed() {
@@ -27,8 +28,12 @@ async function seed() {
     console.log('🌱 Starting database seeding...');
 
     // 1. Insert subscription plans
-    console.log('📋 Inserting subscription plans...');
-    await db.insert(schema.subscriptionPlans).values([
+    console.log('📋 Checking subscription plans...');
+    const existingPlans = await db.select().from(schema.subscriptionPlans);
+    
+    if (existingPlans.length === 0) {
+      console.log('📋 Inserting subscription plans...');
+      await db.insert(schema.subscriptionPlans).values([
       {
         name: 'Free',
         price: 0,
@@ -85,37 +90,62 @@ async function seed() {
         ]),
         isActive: 1,
       },
-    ]);
-    console.log('✅ Subscription plans inserted');
+      ]);
+      console.log('✅ Subscription plans inserted');
+    } else {
+      console.log('ℹ️  Subscription plans already exist, skipping...');
+    }
 
     // 2. Insert admin user
-    console.log('👤 Creating admin user...');
-    const hashedPassword = await bcrypt.hash('AdminPassword123!', 10);
-    await db.insert(schema.users).values({
+    console.log('👤 Checking admin user...');
+    const existingAdmin = await db.select().from(schema.users).where(eq(schema.users.email, 'admin@politiqs.com'));
+    
+    if (existingAdmin.length === 0) {
+      console.log('👤 Creating admin user...');
+      const hashedPassword = await bcrypt.hash('AdminPassword123!', 10);
+      await db.insert(schema.users).values({
       name: 'Admin',
       email: 'admin@politiqs.com',
       password: hashedPassword,
       role: 'admin',
       loginMethod: 'email',
       subscriptionPlanId: 4, // Enterprise plan
-    });
-    console.log('✅ Admin user created');
+      });
+      console.log('✅ Admin user created');
+    } else {
+      console.log('ℹ️  Admin user already exists, skipping...');
+    }
 
     // 3. Insert API keys
-    console.log('🔑 Inserting API keys...');
-    await db.insert(schema.apiKeys).values([
+    console.log('🔑 Checking API keys...');
+    const existingKeys = await db.select().from(schema.apiKeys);
+    
+    if (existingKeys.length === 0) {
+      console.log('🔑 Inserting API keys...');
+      await db.insert(schema.apiKeys).values([
       {
-        service: 'openai',
-        key: OPENAI_API_KEY,
-        isActive: 1,
+        keyName: 'OPENAI_API_KEY',
+        keyValue: OPENAI_API_KEY,
+        description: 'OpenAI API Key for GPT models',
       },
       {
-        service: 'brave',
-        key: BRAVE_API_KEY,
-        isActive: 1,
+        keyName: 'BRAVE_API_KEY',
+        keyValue: BRAVE_API_KEY,
+        description: 'Brave Search API Key',
       },
-    ]);
-    console.log('✅ API keys inserted');
+      ]);
+      console.log('✅ API keys inserted');
+    } else {
+      console.log('ℹ️  API keys already exist, updating...');
+      // Update existing keys
+      await db.update(schema.apiKeys)
+        .set({ keyValue: OPENAI_API_KEY })
+        .where(eq(schema.apiKeys.keyName, 'OPENAI_API_KEY'));
+      await db.update(schema.apiKeys)
+        .set({ keyValue: BRAVE_API_KEY })
+        .where(eq(schema.apiKeys.keyName, 'BRAVE_API_KEY'));
+      console.log('✅ API keys updated');
+    }
 
     console.log('\n✅ Database seeded successfully with initial plans, admin user, and API keys.');
   } catch (error) {
